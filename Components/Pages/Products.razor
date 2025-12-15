@@ -1,0 +1,45 @@
+﻿@page "/products"
+@layout Workshop8.Components.Layouts.ProductLayout
+@using Microsoft.AspNetCore.Components
+@inject NavigationManager Nav
+
+<button @onclick="GoBack" style="margin-bottom:15px;">
+    ⬅ Back
+</button>
+
+<h1>Products</h1>
+
+<div style="display:flex; gap:15px; flex-wrap:wrap;">
+    @foreach (var p in products)
+    {
+        <ProductCard 
+            Name="@p.Name"
+            ImageUrl="@p.Image"
+            Price="@p.Price"
+            Likes="@p.Likes" />
+    }
+</div>
+
+@code {
+    class Product
+    {
+        public string Name { get; set; }
+        public string Image { get; set; }
+        public decimal Price { get; set; }
+        public int Likes { get; set; }
+    }
+
+    List<Product> products = new()
+    {
+        new Product { Name="Laptop", Image="images/Laptop.jpg", Price=1200, Likes=25 },
+        new Product { Name="Phone", Image="images/Phone.jpg", Price=800, Likes=40 },
+        new Product { Name="Tablet", Image="images/Tablet.jpg", Price=500, Likes=18 },
+        new Product { Name="Watch", Image="images/Watch.jpg", Price=300, Likes=30 },
+        new Product { Name="Headphones", Image="images/headphones.jpg", Price=150, Likes=50 }
+    };
+
+    void GoBack()
+    {
+        Nav.NavigateTo("/");
+    }
+}

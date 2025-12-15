@@ -1,0 +1,62 @@
+﻿@page "/foodmenu"
+@layout Workshop8.Components.Layouts.ProductLayout
+@using Microsoft.AspNetCore.Components
+@inject NavigationManager Nav
+
+<button @onclick="GoBack" style="margin-bottom:15px;">
+    ⬅ Back
+</button>
+
+<h1>🍽 Food Menu</h1>
+
+<div style="margin-bottom:15px;">
+    <button @onclick="SortByName">Sort by Name</button>
+    <button @onclick="SortByPrice" style="margin-left:10px;">Sort by Price</button>
+</div>
+
+<div style="display:flex; gap:20px; flex-wrap:wrap;">
+    @foreach (var food in foodItems)
+    {
+        <ItemCard
+            Name="@food.Name"
+            ImageUrl="@food.Image"
+            Price="@food.Price" />
+    }
+</div>
+
+@code {
+    class FoodItem
+    {
+        public string Name { get; set; }
+        public decimal Price { get; set; }
+        public string Image { get; set; }
+    }
+
+    List<FoodItem> foodItems = new()
+    {
+        new FoodItem { Name="Pizza", Price=450, Image="images/pizza.jpg" },
+        new FoodItem { Name="Burger", Price=250, Image="images/burger.jpg" },
+        new FoodItem { Name="Momo", Price=180, Image="images/Momo.jpg" },
+        new FoodItem { Name="Pasta", Price=350, Image="images/Pasta.jpg" },
+        new FoodItem { Name="Sandwich", Price=200, Image="images/sandwich.jpg" }
+    };
+
+    void SortByName()
+    {
+        foodItems = foodItems
+            .OrderBy(f => f.Name)
+            .ToList();
+    }
+
+    void SortByPrice()
+    {
+        foodItems = foodItems
+            .OrderBy(f => f.Price)
+            .ToList();
+    }
+
+    void GoBack()
+    {
+        Nav.NavigateTo("/");
+    }
+}

@@ -1,0 +1,11 @@
+﻿using Microsoft.AspNetCore.Components;
+
+public partial class Calculator
+{
+    protected double num1, num2, result;
+
+    protected void Add() => result = num1 + num2;
+    protected void Subtract() => result = num1 - num2;
+    protected void Multiply() => result = num1 * num2;
+    protected void Divide() => result = num2 != 0 ? num1 / num2 : 0;
+}
